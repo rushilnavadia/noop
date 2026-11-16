@@ -1,0 +1,300 @@
+                                                                       ^
+/Users/runner/work/noop/noop/Strand/BLE/PuffinEventLog.swift:29:24: note: static property declared here
+    private static let eventTypeByte: UInt8 = 0x30
+                       ^
+/Users/runner/work/noop/noop/Strand/BLE/PuffinExperiment.swift:311:29: warning: main actor-isolated static property 'enabledKey' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+        PuffinFrameRecorder.enabledKey,  // raw frame capture — declared on PuffinFrameRecorder
+/Users/runner/work/noop/noop/Strand/BLE/PuffinFrameRecorder.swift:22:16: note: static property declared here
+    static let enabledKey = "noopPuffinCapture"
+               ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:2629:80: warning: main actor-isolated static property 'whoopSource' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+                                              whoopSource: String = Repository.whoopSource) -> Set<String> {
+                                                                               ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:716:16: note: static property declared here
+    static let whoopSource = "my-whoop"
+               ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:327:30: warning: main actor-isolated static property 'whoopSource' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+        let canonical = Self.whoopSource
+                             ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:716:16: note: static property declared here
+    static let whoopSource = "my-whoop"
+               ^
+/Users/runner/work/noop/noop/Strand/Screens/SettingsView.swift:592:10: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+        .onChange(of: avatarPickerItem) { newItem in
+         ^
+/Users/runner/work/noop/noop/Strand/Screens/SettingsView.swift:710:10: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+        .onChange(of: backgroundPickerItem) { newItem in
+         ^
+/Users/runner/work/noop/noop/Strand/Data/SkinTempBackfillWalker.swift:58:38: warning: main actor-isolated static property 'whoopSource' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+        self.computedId = Repository.whoopSource + "-noop"
+                                     ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:716:16: note: static property declared here
+    static let whoopSource = "my-whoop"
+               ^
+/Users/runner/work/noop/noop/Strand/Data/SkinTempBackfillWalker.swift:86:71: warning: main actor-isolated static property 'whoopSource' can not be referenced from a nonisolated autoclosure; this is an error in the Swift 6 language mode
+        let activeId = (try? registry.activeDeviceId()) ?? Repository.whoopSource
+                                                                      ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:716:16: note: static property declared here
+    static let whoopSource = "my-whoop"
+               ^
+/Users/runner/work/noop/noop/Strand/Data/SkinTempBackfillWalker.swift:170:75: warning: main actor-isolated static property 'whoopSource' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+                                                        owner: Repository.whoopSource)
+                                                                          ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:716:16: note: static property declared here
+    static let whoopSource = "my-whoop"
+               ^
+/Users/runner/work/noop/noop/Strand/Data/SkinTempBackfillWalker.swift:223:71: warning: main actor-isolated static property 'whoopSource' can not be referenced from a nonisolated autoclosure; this is an error in the Swift 6 language mode
+        let activeId = (try? registry.activeDeviceId()) ?? Repository.whoopSource
+                                                                      ^
+/Users/runner/work/noop/noop/Strand/Data/Repository.swift:716:16: note: static property declared here
+    static let whoopSource = "my-whoop"
+               ^
+/Users/runner/work/noop/noop/Strand/Screens/SleepView.swift:692:10: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+        .onChange(of: nightOffset) { _ in selectedStage = nil }
+         ^
+/Users/runner/work/noop/noop/Strand/Screens/SleepView.swift:2564:13: warning: result of 'try?' is unused
+            try? await store.upsertMetricSeries([mark.metricPoint], deviceId: repo.deviceId)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/noop/noop/Strand/Screens/SmartAlarmView.swift:760:16: warning: main actor-isolated static property 'weekdayOrder' can not be referenced from a nonisolated context
+        return weekdayOrder.filter { days.contains($0) }.map { alarmWeekdayShort($0) }.joined(separator: ", ")
+               ^
+/Users/runner/work/noop/noop/Strand/Screens/SmartAlarmView.swift:43:24: note: static property declared here
+    private static let weekdayOrder = [2, 3, 4, 5, 6, 7, 1]
+                       ^
+/Users/runner/work/noop/noop/Strand/Screens/StagesCard.swift:64:14: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+            .onChange(of: night.session.startTs) { _ in selectedStage = nil }
+             ^
+/Users/runner/work/noop/noop/Strand/Screens/StressView.swift:173:43: warning: capture of 'hr' with non-Sendable type '[HRSample]' in a '@Sendable' closure
+                DaytimeStress.analyze(hr: hr, rr: rr, gravity: gravity, tzOffsetSeconds: tz, mode: mode,
+                                          ^
+WhoopProtocol.HRSample:1:15: note: struct 'HRSample' does not conform to the 'Sendable' protocol
+public struct HRSample : Equatable, Codable {
+              ^
+/Users/runner/work/noop/noop/Strand/Screens/StressView.swift:173:51: warning: capture of 'rr' with non-Sendable type '[RRInterval]' in a '@Sendable' closure
+                DaytimeStress.analyze(hr: hr, rr: rr, gravity: gravity, tzOffsetSeconds: tz, mode: mode,
+                                                  ^
+WhoopProtocol.RRInterval:1:15: note: struct 'RRInterval' does not conform to the 'Sendable' protocol
+public struct RRInterval : Equatable, Codable {
+              ^
+/Users/runner/work/noop/noop/Strand/Screens/StressView.swift:173:64: warning: capture of 'gravity' with non-Sendable type '[GravitySample]' in a '@Sendable' closure
+                DaytimeStress.analyze(hr: hr, rr: rr, gravity: gravity, tzOffsetSeconds: tz, mode: mode,
+                                                               ^
+WhoopProtocol.GravitySample:1:15: note: struct 'GravitySample' does not conform to the 'Sendable' protocol
+public struct GravitySample : Equatable, Codable {
+              ^
+/Users/runner/work/noop/noop/Strand/Screens/StressView.swift:197:52: warning: capture of 'rr' with non-Sendable type '[RRInterval]' in a '@Sendable' closure
+                (index: StressIndex.components(rr: rr), freq: HRVFreqDomain.freqDomain(rr: rr))
+                                                   ^
+WhoopProtocol.RRInterval:1:15: note: struct 'RRInterval' does not conform to the 'Sendable' protocol
+public struct RRInterval : Equatable, Codable {
+              ^
+/Users/runner/work/noop/noop/Strand/Screens/TestCentreView.swift:467:14: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+            .onChange(of: userInfoField) { _ in prefillUserInfoValue() }
+             ^
+/Users/runner/work/noop/noop/Strand/Screens/TodayView.swift:2374:46: warning: 'appendInterpolation' is deprecated: Localized string interpolation produces an unlocalized, debug description for this type of value. Use a type supported by LocalizedStringKey.StringInterpolation or initialize a LocalizedStringResource instead with an interpolated value that conforms to CustomLocalizedStringResourceConvertible.
+            .accessibilityLabel("Synthesis. \(status)")
+                                             ^
+/Users/runner/work/noop/noop/Strand/Screens/TodayView.swift:2401:46: warning: 'appendInterpolation' is deprecated: Localized string interpolation produces an unlocalized, debug description for this type of value. Use a type supported by LocalizedStringKey.StringInterpolation or initialize a LocalizedStringResource instead with an interpolated value that conforms to CustomLocalizedStringResourceConvertible.
+            .accessibilityLabel("Synthesis. \(status)")
+                                             ^
+/Users/runner/work/noop/noop/Strand/Screens/TodayView.swift:3071:31: warning: 'appendInterpolation' is deprecated: Localized string interpolation produces an unlocalized, debug description for this type of value. Use a type supported by LocalizedStringKey.StringInterpolation or initialize a LocalizedStringResource instead with an interpolated value that conforms to CustomLocalizedStringResourceConvertible.
+        .accessibilityLabel("\(label): \(value) \(unit)")
+                              ^
+/Users/runner/work/noop/noop/Strand/Data/WatchSessionBridge.swift:266:28: warning: main actor-isolated static property 'requestLatestKey' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+        guard message[Self.requestLatestKey] != nil else {
+                           ^
+/Users/runner/work/noop/noop/Strand/Data/WatchSessionBridge.swift:233:16: note: static property declared here
+    static let requestLatestKey = "requestLatest"
+               ^
+/Users/runner/work/noop/noop/Strand/Data/WatchSessionBridge.swift:273:32: warning: main actor-isolated static property 'contextKey' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+            replyHandler([Self.contextKey: data])
+                               ^
+/Users/runner/work/noop/noop/Strand/Data/WatchSessionBridge.swift:231:16: note: static property declared here
+    static let contextKey = "snapshot"
+               ^
+/Users/runner/work/noop/noop/Strand/System/WindDownNudge.swift:157:56: warning: consider using asynchronous alternative function
+                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
+                                                       ^
+UserNotifications.UNUserNotificationCenter.requestAuthorization:2:11: note: 'requestAuthorization(options:)' declared here
+open func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool}
+          ^
+/Users/runner/work/noop/noop/Strand/Screens/WorkoutsView.swift:679:60: warning: main actor-isolated static property 'currentScopeCount' can not be referenced from a nonisolated context
+                                       currentCount: Int = currentScopeCount) -> [WorkoutRow] {
+                                                           ^
+/Users/runner/work/noop/noop/Strand/Screens/WorkoutsView.swift:666:16: note: static property declared here
+    static let currentScopeCount = 10
+               ^
+/Users/runner/work/noop/noop/Strand/Screens/WorkoutsView.swift:256:10: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+        .onChange(of: range) { newRange in
+         ^
+
+SwiftDriverJobDiscovery normal arm64 Compiling AICoach.swift, AIProvider.swift, ActiveWorkoutClock.swift, ActiveWorkoutPersistence.swift, AddDeviceWizard.swift, Anthropic.swift, AppChangelog.swift, AppClock.swift, AppLanguage.swift, AppModel+iOS.swift, AppModel.swift, AppleDemoSeeder.swift, AppleHealthImport.swift, AppleHealthView.swift, AppleWatchAboutView.swift, AppleWatchDevice.swift, AppleWatchSetupView.swift, AsleepDurationCard.swift, AuthProvider.swift, AutoWorkoutCard.swift, AutomationsView.swift, BLEManager.swift, BackfillPolicy.swift, Backfiller.swift, BackgroundImageStore.swift, BackupSync.swift, BackupSyncView.swift, BatteryGuidedCapture.swift, BatteryNotifier.swift, BehaviorStore.swift, BiofeedbackController.swift, BiofeedbackPrefs.swift, BodyClockDialCard.swift, BodyClockDialSection.swift, BreathingView.swift, CaffeineLog.swift, CaffeineLogCard.swift, ChargeBreakdownFormat.swift, ChargeBreakdownWiring.swift, ClientHelloOutcome.swift, ClockCorrelation.swift, ClockPolicy.swift, CoachBriefScheduler.swift, CoachLauncherSheet.swift, CoachMarkdownTheme.swift, CoachPrompts.swift, CoachSettingsView.swift, CoachView.swift, CoachVoiceInput.swift, Collector.swift, Commands.swift, CompareView.swift, ConsistencyCard.swift, CoupledView.swift, CsvExport.swift, Custom.swift, CycleTrackingStore.swift, DashboardCards.swift, DataBackup.swift, DataSourcesView.swift, DayCycleIntelligenceIntegration.swift, DaytimeStressMode.swift, DebugDataDiagnostics.swift, DemoDayHarness.swift, DemoSyncHarness.swift, DeviceInventory.swift, DeviceRegistry.swift, DevicesView.swift, DisUnbondedRead.swift, DisplayPerformanceMonitor.swift, DisplayScreenshot.swift, DocumentPicker.swift, EditableLayoutDraft.swift, EditableLayoutList.swift, ExperimentalBrand.swift, ExportWorkoutRouteIntent.swift, FTMSSource.swift, FileExport.swift, FirmwareAttribution.swift, FrameRouter.swift, FullDayChartView.swift, FusedRecordView.swift, GarminBroadcast.swift, GattCapability.swift, Gemini.swift, GpsWorkoutRecorder.swift, GuidedCapture.swift, HRVSnapshotView.swift, HapticPrefs.swift, HealthAlertBanner.swift, HealthExportMerge.swift, HealthKitBridge.swift, HealthSyncRefreshCoordinator.swift, HealthSyncStats.swift, HealthView.swift, HealthWritebackBackgroundScheduler.swift, HealthWritebackSchedulePolicy.swift, HelloSuppression.swift, HomeScreenQuickActions.swift, HostedCards.swift, HostedTrendCard.swift, HoursVsNeededCard.swift, HowNoopWorksView.swift, HrBroadcaster.swift, HrTrace.swift, HuamiHRSource.swift, HuamiHeartRate.swift, HydrationStore.swift, HydrationView.swift, IOSDiagnostics.swift, IllnessNotifier.swift, ImuSessionFileStore.swift, InactivityPrefs.swift, InsightsHubView.swift, InsightsView.swift, IntelligenceEngine.swift, IntelligenceView.swift, IntervalTimerView.swift, JournalCatalog.swift, JournalLogCard.swift, JournalReminderCard.swift, KeyMetricPrefs.swift, KeyboardDismiss.swift, LabBookView.swift, LastSyncAttribution.swift, LiftActivityAttributes.swift, LiftBannerPushPolicy.swift, LiftExercisePicking.swift, LiftFormat.swift, LiftLiveActivityController.swift, LiftLiveReadouts.swift, LiftLogView.swift, LiftMuscleNames.swift, LiftProgramEditorSheet.swift, LiftProgramImportSheet.swift, LiftProgramItemSheet.swift, LiftSessionBar.swift, LiftSessionController.swift, LiftSessionDetailSheet.swift, LiftSessionEditSheet.swift, LiftSessionEngine.swift, LiftSessionExerciseSheet.swift, LiftSessionPersistence.swift, LiftSessionView.swift, LiquidCore.swift, LiquidPrimitives.swift, LiquidSky.swift, LiquidTodayView.swift, LiveActivityAttributes.swift, LiveActivityController.swift, LiveHRBannerInputs.swift, LiveHRBannerLifecycle.swift, LiveHRBannerPushPolicy.swift, LiveHRSource.swift, LiveHeartRateReadability.swift, LiveSessionRunner.swift, LiveSessionView.swift, LiveState.swift, LiveView.swift, LiveWorkoutView.swift, MacActions.swift, ManualWorkoutSheet.swift, MarkerEditorView.swift, MetricCatalog.swift, MetricExplorerView.swift, MetricKitLine.swift, MetricKitLog.swift, MindSection.swift, MoodStore.swift, MoreSectionPrefs.swift, NOOPAppIntents.swift, NavRouter.swift, NightDetailCard.swift, NoopLimitationsView.swift, NoopScratch.swift, NotificationPresenter.swift, OnboardingWizard.swift, OpenAI.swift, OuraAPIClient.swift, OuraActivityDump.swift, OuraConnectModel.swift, OuraCredentials.swift, OuraError.swift, OuraLiveSource.swift, OuraMotionDump.swift, OuraOAuth.swift, OuraOAuthProvider.swift, OuraPresentationAnchor.swift, OuraRawDump.swift, OuraRealStepsDump.swift, OuraSyncCoordinator.swift, OuraSyncResult.swift, OuraSyncWriter.swift, OuraTokenStore.swift, PendingConnectReplay.swift, PendingSyncDiagnostic.swift, Platform.swift, PowerSavingView.swift, Profile.swift, ProfileAvatarView.swift, ProjectInfo.swift, PrunePolicy.swift, PuffinDeepBufferLog.swift, PuffinEventLog.swift, PuffinExperiment.swift, PuffinFrameRecorder.swift, RRPacketObserver.swift, RawCaptureWindow.swift, RawDataCollectorView.swift, RawDataSessionStore.swift, RawHistoryArchive.swift, RecentSportsPrefs.swift, ReportReviewGate.swift, Repository.swift, RescoreBackgroundPolicy.swift, RescoreBackgroundScheduler.swift, RhythmView.swift, RollingStepsAverage.swift, RootTabView.swift, ScheduledDebugExport.swift, ScoringGuideView.swift, ScreenScaffold.swift, SettingsView.swift, ShortcutExportSettingsView.swift, ShortcutHealthExport.swift, ShortcutHealthImport.swift, SiriShortcutsSettingsView.swift, SkinTempBackfillWalker.swift, SkinTempCardsView.swift, SleepCustomizationSheet.swift, SleepDebtLedgerCard.swift, SleepHRChart.swift, SleepLayoutPrefs.swift, SleepMark.swift, SleepModel.swift, SleepResultChange.swift, SleepView.swift, SmartAlarmView.swift, SourceCoordinator.swift, StagesCard.swift, StagesVsTypicalCard.swift, StaleBatteryBackgroundScheduler.swift, StandardHRSource.swift, StandardHeartRate.swift, StorageView.swift, StorePaths.swift, StrainTargetNotifier.swift, StrandiOSApp.swift, StrapLogArchive.swift, StressCheckInCard.swift, StressDayCurve.swift, StressLoadCancellation.swift, StressTrace.swift, StressView.swift, StuckStrapDetector.swift, SyncActivityAttributes.swift, SyncActivityCopy.swift, SyncKeepAwake.swift, SyncLiveActivityController.swift, TabRoute.swift, Terms.swift, TermsGateView.swift, TestBundleAssembler.swift, TestBundleMeta.swift, TestCentre.swift, TestCentreReport.swift, TestCentreView.swift, TestReportFlow.swift, TodayCustomizationMetadata.swift, TodayCustomizationSheet.swift, TodayLayoutPrefs.swift, TodayView.swift, TrainingLoadCard.swift, TrainingLoadChart.swift, TrendsReportRenderer.swift, TrendsReportView.swift, TrendsView.swift, UnescalatedWork.swift, Units.swift, UpdateAvailability.swift, UpdateChecker.swift, UpdateStore.swift, UpdatesInboxView.swift, V5PillarHosts.swift, VitalSignsSummary.swift, WatchSessionBridge.swift, WearableImporter.swift, WeeklyDigestView.swift, WhatsNewView.swift, Whoop4BondAck.swift, WhoopImporter.swift, WhoopModel.swift, WidgetAnchorMemo.swift, WidgetPublish.swift, WidgetSnapshot.swift, WidgetTelemetry.swift, WindDownNudge.swift, WorkoutCatalog.swift, WorkoutDetailView.swift, WorkoutPedometer.swift, WorkoutSelectionScreen.swift, WorkoutSource.swift, WorkoutStartControl.swift, WorkoutZones.swift, WorkoutsView.swift, XiaomiBandView.swift, XiaomiImporter.swift, GeneratedAssetSymbols.swift (in target 'NOOPiOS' from project 'Strand')
+
+SwiftDriver\ Compilation\ Requirements NOOPiOS normal arm64 com.apple.xcode.tools.swift.compiler (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name NOOP -O -whole-module-optimization @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.SwiftFileList -Xcc -fmodule-map-file\=/Users/runner/work/noop/noop/build/dd/SourcePackages/checkouts/GRDB.swift/Sources/CSQLite/module.modulemap -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/noop/noop/build/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64 -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/noop/noop/build/dd/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOPiOS-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/noop/noop/build/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/noop/noop/build/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/noop/noop/build/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOPiOS_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/NOOP-generated-files.hmap -Xcc -I/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/NOOP-own-target-headers.hmap -Xcc -I/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/NOOP-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/Strand-b8a229635ad384b8b8be1d2fb8c96d4b-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/NOOP-project-headers.hmap -Xcc -I/Users/runner/work/noop/noop/build/dd/SourcePackages/checkouts/swift-cmark/src/include -Xcc -I/Users/runner/work/noop/noop/build/dd/SourcePackages/checkouts/swift-cmark/extensions/include -Xcc -I/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP-Swift.h -working-directory /Users/runner/work/noop/noop -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/DerivedSources/NOOP-Swift.h /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP-Swift.h (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP-Swift.h -o /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/DerivedSources/NOOP-Swift.h
+
+Copy /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftdoc (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftdoc /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.abi.json (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.abi.json /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftmodule (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftmodule /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftsourceinfo (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftsourceinfo /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/NOOP normal (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos -F/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos -filelist /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP-linker-args.resp -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -o /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/NOOP -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/WhoopProtocol.build/Release-iphoneos/WhoopProtocol.build/Objects-normal/arm64/WhoopProtocol.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/WhoopProtocol.build/Release-iphoneos/WhoopProtocol.build/Objects-normal/arm64/WhoopProtocol-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/WhoopStore.build/Release-iphoneos/WhoopStore.build/Objects-normal/arm64/WhoopStore.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/WhoopStore.build/Release-iphoneos/WhoopStore.build/Objects-normal/arm64/WhoopStore-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/OuraProtocol.build/Release-iphoneos/OuraProtocol.build/Objects-normal/arm64/OuraProtocol.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/OuraProtocol.build/Release-iphoneos/OuraProtocol.build/Objects-normal/arm64/OuraProtocol-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/GRDB.build/Release-iphoneos/GRDB.build/Objects-normal/arm64/GRDB.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/GRDB.build/Release-iphoneos/GRDB.build/Objects-normal/arm64/GRDB-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/StrandAnalytics.build/Release-iphoneos/StrandAnalytics.build/Objects-normal/arm64/StrandAnalytics.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/StrandAnalytics.build/Release-iphoneos/StrandAnalytics.build/Objects-normal/arm64/StrandAnalytics-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/StrandImport.build/Release-iphoneos/StrandImport.build/Objects-normal/arm64/StrandImport.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/StrandImport.build/Release-iphoneos/StrandImport.build/Objects-normal/arm64/StrandImport-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/StrandDesign.build/Release-iphoneos/StrandDesign.build/Objects-normal/arm64/StrandDesign.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/StrandDesign.build/Release-iphoneos/StrandDesign.build/Objects-normal/arm64/StrandDesign-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/swift-markdown-ui.build/Release-iphoneos/MarkdownUI.build/Objects-normal/arm64/MarkdownUI.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/swift-markdown-ui.build/Release-iphoneos/MarkdownUI.build/Objects-normal/arm64/MarkdownUI-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/NetworkImage.build/Release-iphoneos/NetworkImage.build/Objects-normal/arm64/NetworkImage.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/NetworkImage.build/Release-iphoneos/NetworkImage.build/Objects-normal/arm64/NetworkImage-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/PolarProtocol.build/Release-iphoneos/PolarProtocol.build/Objects-normal/arm64/PolarProtocol.swiftmodule @/Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/PolarProtocol.build/Release-iphoneos/PolarProtocol.build/Objects-normal/arm64/PolarProtocol-linker-args.resp
+
+Copy /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/PlugIns/NOOPWidgets.appex /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOPWidgets.appex (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOPWidgets.appex /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/PlugIns
+
+Copy /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Watch/NOOPWatch.app /Users/runner/work/noop/noop/build/dd/Build/Products/Release-watchos/NOOPWatch.app (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/noop/noop/build/dd/Build/Products/Release-watchos/NOOPWatch.app /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Watch
+
+ProcessInfoPlistFile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Info.plist /Users/runner/work/noop/noop/StrandiOS/Resources/Info.plist (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-infoPlistUtility /Users/runner/work/noop/noop/StrandiOS/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/GRDB_GRDB.bundle -scanforprivacyfile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/PlugIns/NOOPWidgets.appex -scanforprivacyfile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/StrandDesign_StrandDesign.bundle -scanforprivacyfile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Watch/NOOPWatch.app -scanforprivacyfile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/WhoopProtocol_WhoopProtocol.bundle -scanforprivacyfile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/ZIPFoundation_ZIPFoundation.bundle -requiredArchitecture arm64 -o /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/NOOP --scan-folder /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Frameworks --scan-folder /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/PlugIns --scan-folder /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/SystemExtensions --scan-folder /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.USWhtf/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.USWhtf/Metal.xctoolchain --module-name NOOP --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.noopapp.noop --output /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/NOOP --dependency-file /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP_dependency_info.dat --stringsdata-file /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.SwiftFileList --metadata-file-list /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/NOOP.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/NOOP.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/Objects-normal/arm64/NOOP.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-16 06:23:04.512 appintentsmetadataprocessor[31576:83476] Starting appintentsmetadataprocessor export
+2026-11-16 06:23:04.651 appintentsmetadataprocessor[31576:83476] Writing Metadata.appintents
+2026-11-16 06:23:04.652 appintentsmetadataprocessor[31576:83476] Metadata root: /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Metadata.appintents
+
+ValidateEmbeddedBinary /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Watch/NOOPWatch.app (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Watch/NOOPWatch.app -info-plist-path /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Info.plist
+
+ValidateEmbeddedBinary /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/PlugIns/NOOPWidgets.appex (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/PlugIns/NOOPWidgets.appex -info-plist-path /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Info.plist
+
+GenerateDSYMFile /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app.dSYM /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/NOOP (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/NOOP -o /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app.dSYM
+
+AppIntentsSSUTraining (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Info.plist --temp-dir-path /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/ssu --bundle-id com.noopapp.noop --product-path /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app --extracted-metadata-path /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Metadata.appintents --metadata-file-list /Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/NOOP.DependencyMetadataFileList --source-file /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Info.plist --archive-ssu-assets
+2026-11-16 06:23:07.973 appintentsnltrainingprocessor[31750:83862] Parsing options for appintentsnltrainingprocessor
+2026-11-16 06:23:07.977 appintentsnltrainingprocessor[31750:83862] Starting AppIntents SSU YAML Generation
+2026-11-16 06:23:08.009 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for pt-PT
+2026-11-16 06:23:08.009 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for fr
+2026-11-16 06:23:08.010 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for en
+2026-11-16 06:23:08.010 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for zh-Hans
+2026-11-16 06:23:08.010 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for pl
+2026-11-16 06:23:08.010 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for de
+2026-11-16 06:23:08.011 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for zh-Hant
+2026-11-16 06:23:08.011 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for es
+2026-11-16 06:23:08.011 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for it
+2026-11-16 06:23:08.011 appintentsnltrainingprocessor[31750:83862] Training 'Sync my ${+applicationName} strap|Sync ${+applicationName}' for ru
+2026-11-16 06:23:08.011 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for pt-PT
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for fr
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for en
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for zh-Hans
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for pl
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for de
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for zh-Hant
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for es
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for it
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Mark a moment in ${+applicationName}' for ru
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for pt-PT
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for fr
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for en
+2026-11-16 06:23:08.012 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for zh-Hans
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for pl
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for de
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for zh-Hant
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for es
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for it
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Buzz my ${+applicationName} strap' for ru
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for pt-PT
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for fr
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for en
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for zh-Hans
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for pl
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for de
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for zh-Hant
+2026-11-16 06:23:08.013 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for es
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for it
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training 'Ask ${+applicationName} about my recovery|Ask ${+applicationName} how I'm doing|Ask ${+applicationName} Coach' for ru
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for pt-PT
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for fr
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for en
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for zh-Hans
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for pl
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for de
+2026-11-16 06:23:08.014 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for zh-Hant
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for es
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for it
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Training Negative Phrases '' for ru
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for pt-PT
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for fr
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for en
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for zh-Hans
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for pl
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for de
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for zh-Hant
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for es
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for it
+2026-11-16 06:23:08.015 appintentsnltrainingprocessor[31750:83862] Application name 'NOOP' for ru
+2026-11-16 06:23:08.089 appintentsnltrainingprocessor[31750:83862] Generated AppIntents SSU YAML files in file:///Users/runner/work/noop/noop/build/dd/Build/Intermediates.noindex/Strand.build/Release-iphoneos/NOOPiOS.build/ssu/
+2026-11-16 06:23:08.089 appintentsnltrainingprocessor[31750:83862] Copied AppIntents SSU YAML files to file:///Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/Metadata.appintents/
+Archiving all locales.
+[------------------------------------------------------------] 0% archiving es[🁢🁢🁢🁢🁢🁢------------------------------------------------------] 10% archived es[🁢🁢🁢🁢🁢🁢------------------------------------------------------] 10% archiving ru[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------------------] 20% archived ru[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------------------] 20% archiving it[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------------] 30% archived it[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------------] 30% archiving zh-Hans[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------] 40% archived zh-Hans[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------] 40% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------] 50% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------] 50% archiving pt-PT[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------] 60% archived pt-PT[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------] 60% archiving de[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------] 70% archived de[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------] 70% archiving fr[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------] 80% archived fr[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------] 80% archiving pl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------] 90% archived pl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------] 90% archiving zh-Hant[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived zh-Hant[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 10 locales/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/es.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/es.lproj/nlu.appintents/17dffaf0389e6ad4c28751f54a34de21.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/ru.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/ru.lproj/nlu.appintents/de59d6fbb2b793b75ada047458b1df15.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/it.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/it.lproj/nlu.appintents/0c822313e6f8dbaf8e34f855bf43d36d.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/zh-Hans.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/zh-Hans.lproj/nlu.appintents/4bacc5d69afa0e673eaff6405e2c2415.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/en.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/en.lproj/nlu.appintents/b70b366df0d190981117125ed6e98abb.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/pt-PT.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/pt-PT.lproj/nlu.appintents/ee292a06a5931822854973a240c8cb56.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/de.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/de.lproj/nlu.appintents/c848ad2b1ac96094a96c2d687c6056bf.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/fr.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/fr.lproj/nlu.appintents/b86aee78cdfd822cc7bf383c5b68382b.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/pl.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/pl.lproj/nlu.appintents/b5d087f469754da96ae8b35fc0fd7bed.version
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/zh-Hant.lproj/nlu.appintents
+/Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app/zh-Hant.lproj/nlu.appintents/c9226139e8d9f25016228baa2aa9d55a.version
+
+
+RegisterExecutionPolicyException /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-RegisterExecutionPolicyException /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app
+
+Validate /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    builtin-validationUtility /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app (in target 'NOOPiOS' from project 'Strand')
+    cd /Users/runner/work/noop/noop
+    /usr/bin/touch -c /Users/runner/work/noop/noop/build/dd/Build/Products/Release-iphoneos/NOOP.app
+
+** BUILD SUCCEEDED **
+

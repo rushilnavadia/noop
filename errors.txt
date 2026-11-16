@@ -1,0 +1,5 @@
+5595:/Users/runner/work/noop/noop/Strand/App/AppModel.swift:1876:13: warning: result of 'try?' is unused
+5692:/Users/runner/work/noop/noop/Strand/Screens/DataSourcesView.swift:608:25: warning: result of 'try?' is unused
+5778:/Users/runner/work/noop/noop/Strand/Screens/LabBookView.swift:477:9: warning: result of 'try?' is unused
+5956:/Users/runner/work/noop/noop/Strand/Screens/SleepView.swift:2564:13: warning: result of 'try?' is unused
+6200:** BUILD SUCCEEDED **
