@@ -118,9 +118,9 @@ struct ScreenScaffold<Content: View, Trailing: View>: View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 if let title {
-                    // Match the liquid home's title face (SF Rounded 28) so every page's header reads
-                    // identically (2026-07-02 cohesion pass).
-                    Text(title).font(StrandFont.rounded(28)).foregroundStyle(StrandPalette.textPrimary)
+                    // Match the liquid home's title face so every page's header reads identically
+                    // (2026-07-02 cohesion pass): the system large title on iOS, SF Rounded 28 on macOS.
+                    Text(title).font(screenTitleFont).foregroundStyle(StrandPalette.textPrimary)
                 }
                 if let subtitle {
                     Text(subtitle).font(StrandFont.subhead).foregroundStyle(StrandPalette.textSecondary)
@@ -131,6 +131,15 @@ struct ScreenScaffold<Content: View, Trailing: View>: View {
         }
     }
 }
+
+// The face for a screen's own name at the top of its scroll: the system large title on iOS (the size
+// a navigation bar's large title uses), SF Rounded 28 on macOS. Shared by `ScreenScaffold` and the
+// Today header so every page's title reads the same.
+#if os(iOS)
+let screenTitleFont: Font = StrandFont.largeTitle
+#else
+let screenTitleFont: Font = StrandFont.rounded(28)
+#endif
 
 extension ScreenScaffold where Trailing == EmptyView {
     /// Convenience init for the common case with no header trailing element — keeps every existing

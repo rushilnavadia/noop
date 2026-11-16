@@ -20,6 +20,15 @@ public enum StrandFont {
         .system(size: size, weight: weight, design: .rounded)
     }
 
+    /// The face for running text and titles. iOS sets copy in SF Pro, the face Health, Fitness and
+    /// Settings use, and keeps SF Rounded for numerals only (the Fitness-ring read-out). macOS keeps
+    /// SF Rounded throughout.
+    #if os(iOS)
+    private static let textDesign: Font.Design = .default
+    #else
+    private static let textDesign: Font.Design = .rounded
+    #endif
+
     // MARK: Scale (§9.2)
 
     /// Display 64–80 / Bold — the gauge score number. Helvetica Neue 700 with tight
@@ -41,25 +50,33 @@ public enum StrandFont {
     }
 
     /// Title1 28 / Bold. Scales with Dynamic Type.
-    public static let title1 = Font.system(.title, design: .rounded, weight: .bold)
+    public static let title1 = Font.system(.title, design: textDesign, weight: .bold)
 
     /// Title2 22 / Semibold. Scales with Dynamic Type.
+    #if os(iOS)
+    public static let title2 = Font.system(.title2, design: textDesign, weight: .bold)
+    #else
     public static let title2 = Font.system(.title2, design: .rounded, weight: .semibold)
+    #endif
+
+    /// Large title 34 / Bold — a screen's own name at the top of its scroll, the size of the system
+    /// navigation bar's large title. Scales with Dynamic Type.
+    public static let largeTitle = Font.system(.largeTitle, design: textDesign, weight: .bold)
 
     /// Headline 17 / Semibold. Scales with Dynamic Type.
-    public static let headline = Font.system(.headline, design: .rounded, weight: .semibold)
+    public static let headline = Font.system(.headline, design: textDesign, weight: .semibold)
 
     /// Body 15 / Regular. Scales with Dynamic Type.
-    public static let body = Font.system(.body, design: .rounded, weight: .regular)
+    public static let body = Font.system(.body, design: textDesign, weight: .regular)
 
     /// Subhead 13. Scales with Dynamic Type.
-    public static let subhead = Font.system(.subheadline, design: .rounded, weight: .regular)
+    public static let subhead = Font.system(.subheadline, design: textDesign, weight: .regular)
 
     /// Caption 12. Scales with Dynamic Type.
-    public static let caption = Font.system(.caption, design: .rounded, weight: .regular)
+    public static let caption = Font.system(.caption, design: textDesign, weight: .regular)
 
     /// Footnote 11. Scales with Dynamic Type.
-    public static let footnote = Font.system(.footnote, design: .rounded, weight: .regular)
+    public static let footnote = Font.system(.footnote, design: textDesign, weight: .regular)
 
     /// Overline 11 / Bold, +1.4 tracking (apply `.tracking(1.4)` at use site;
     /// `overlineText(_:)` does it for you). Sparing ALL-CAPS labels. Scales with Dynamic Type.
@@ -67,7 +84,11 @@ public enum StrandFont {
     /// Also the face for compact status copy in constrained chrome (the Today header's sync capsule),
     /// used there WITHOUT the tracking — that is sentence case, not an overline, and the letter-spacing
     /// is what makes an overline read as one.
+    #if os(iOS)
+    public static let overline = Font.system(.footnote, design: textDesign, weight: .semibold)
+    #else
     public static let overline = Font.system(.caption2, design: .rounded, weight: .semibold)
+    #endif
 
     /// `overline` at a custom point size — same Helvetica face, weight and Dynamic-Type scaling
     /// (relativeTo `.caption2`), just smaller. Passing 11 returns exactly `.overline`. Lets a caller
@@ -121,11 +142,19 @@ public enum StrandFont {
 
 public extension Text {
     /// Style as an overline label: ALL-CAPS, bold, +1.4 tracking, tertiary text.
+    ///
+    /// On iOS the same label is set the way Apple's grouped lists set theirs: sentence case, untracked
+    /// footnote semibold. The call sites are unchanged; only the treatment differs per platform.
     func strandOverline() -> some View {
+        #if os(iOS)
+        self.font(StrandFont.overline)
+            .foregroundStyle(StrandPalette.textSecondary)
+        #else
         self.font(StrandFont.overline)
             .tracking(StrandFont.overlineTracking)
             .textCase(.uppercase)
             .foregroundStyle(StrandPalette.textSecondary)
+        #endif
     }
 }
 

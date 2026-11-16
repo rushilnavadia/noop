@@ -1,0 +1,82 @@
+# Fork-only: build the NOOPiOS app from the apple-native-ui branch as an unsigned .ipa for SideStore /
+# AltStore, and attach it to a rolling pre-release. The build log's error lines and tail are also pushed
+# to a `ci-log` branch, so the result can be read with plain git where the Actions API is not reachable.
+#
+# The ipa carries the production bundle id (same as fork-testing-build.yml), so a sideloaded install
+# REPLACES an installed NOOP and keeps its on-device data. Back up first.
+name: iOS sideload build (apple-native-ui)
+
+on:
+  push:
+    branches: [apple-native-ui]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-sideload-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    # iOS 26 Liquid Glass (glassEffect) needs the iOS 26 SDK → Xcode 26 → macos-26.
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build NOOPiOS for device (unsigned, Release)
+        id: build
+        run: |
+          set +e
+          xcodebuild -scheme NOOPiOS -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > build.log 2>&1
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          tail -n 60 build.log
+          exit 0
+      - name: Publish build log summary to the ci-log branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.build.outputs.status }}
+        run: |
+          mkdir -p ci-log && cd ci-log
+          {
+            echo "sha: ${GITHUB_SHA}"
+            echo "exit: ${STATUS}"
+            echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > summary.txt
+          grep -nE "error:|warning: .*(will never be executed|unused)|BUILD (SUCCEEDED|FAILED)" ../build.log | head -400 > errors.txt || true
+          tail -n 300 ../build.log > tail.txt || true
+          git init -q -b ci-log
+          git config user.name "ci-log"
+          git config user.email "ci-log@users.noreply.github.com"
+          git add -A && git commit -qm "build ${GITHUB_SHA} exit ${STATUS}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-log
+      - name: Fail if the build failed
+        if: steps.build.outputs.status != '0'
+        run: exit 1
+      - name: Package sideload .ipa + attach to the rolling pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APP=$(find build/dd/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -type d | head -1)
+          test -n "$APP" || { echo ".app (iphoneos) not found"; exit 1; }
+          rm -rf "$APP/Watch"
+          test -d "$APP/PlugIns/NOOPWidgets.appex" || { echo "NOOPWidgets.appex missing"; exit 1; }
+          Tools/prepare-ios-sideload-app.sh "$APP"
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -qr NOOP-apple-native-ui.ipa Payload
+          TAG=apple-native-ui-latest
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+              --title "Apple-native UI (latest build)" \
+              --notes "Unsigned iOS build of the apple-native-ui branch, for SideStore / AltStore. Uses the production bundle id, so it replaces an installed NOOP and keeps its data. Back up first."
+          gh release upload "$TAG" NOOP-apple-native-ui.ipa --repo "$GITHUB_REPOSITORY" --clobber

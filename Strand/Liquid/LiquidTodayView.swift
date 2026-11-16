@@ -570,7 +570,7 @@ struct LiquidTodayView: View {
                 Button { showDayPicker = true } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(dayTitle)
-                            .font(StrandFont.rounded(28))
+                            .font(screenTitleFont)
                             .foregroundStyle(StrandPalette.textPrimary)
                             .shadow(color: .black.opacity(0.4), radius: 10, y: 1)
                         Text(dateLine)
@@ -654,9 +654,15 @@ struct LiquidTodayView: View {
             // #today-layout: the hero + Start-session row moved OUT of the scene into the reorderable
             // section block below. The wordmark's bottom pad (10) + the section VStack's 12 spacing keeps
             // the default hero-under-wordmark gap at the original 22.
+            #if os(iOS)
+            // iOS drops the in-sky wordmark: like Apple's own apps, the screen's name is the large
+            // title above, and the app's name lives on its icon. The spacer keeps the hero's offset.
+            Color.clear.frame(height: 12)
+            #else
             LiquidWordmark()
                 .padding(.top, 30)
                 .padding(.bottom, 10)
+            #endif
         }
     }
 

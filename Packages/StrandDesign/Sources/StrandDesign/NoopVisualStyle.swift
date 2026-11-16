@@ -7,6 +7,26 @@ import SwiftUI
 // bindings, while cards, gauges, typography, and chrome share one maintainable source of truth.
 
 public enum NoopVisualStyle {
+    #if os(iOS)
+    // iOS follows Apple's grouped-content system palette (systemGroupedBackground /
+    // secondarySystemGroupedBackground / separator / label tiers) so NOOP sits beside Health and Fitness
+    // instead of reading as a custom skin. Opaque hexes rather than the system's translucent label colors:
+    // the tokens are composited over gradients and charts, where an alpha label would shift with whatever
+    // is underneath. macOS keeps the reference palette below unchanged.
+    public static let canvas = Color(light: "#F2F2F7", dark: "#000000")
+    public static let surface = Color(light: "#FFFFFF", dark: "#1C1C1E")
+    public static let surfaceTop = Color(light: "#FFFFFF", dark: "#1C1C1E")
+    public static let surfaceBottom = Color(light: "#FFFFFF", dark: "#1C1C1E")
+    public static let inset = Color(light: "#E5E5EA", dark: "#2C2C2E")
+
+    public static let border = Color(light: "#C6C6C8", dark: "#38383A")
+    public static let borderHighlight = Color(light: "#D1D1D6", dark: "#3A3A3C")
+    public static let divider = Color(light: "#C6C6C8", dark: "#38383A")
+
+    public static let primaryText = Color(light: "#000000", dark: "#FFFFFF")
+    public static let secondaryText = Color(light: "#6C6C70", dark: "#9A9AA0")
+    public static let tertiaryText = Color(light: "#8A8A8E", dark: "#7C7C82")
+    #else
     // Neutral, low-chroma surfaces sampled from the supplied dark-mode reference.
     public static let canvas = Color(light: "#F3F4F6", dark: "#1D1E23")
     public static let surface = Color(light: "#FFFFFF", dark: "#2A2C34")
@@ -21,12 +41,17 @@ public enum NoopVisualStyle {
     public static let primaryText = Color(light: "#17181C", dark: "#F7F7FA")
     public static let secondaryText = Color(light: "#555861", dark: "#C3C4CA")
     public static let tertiaryText = Color(light: "#7D808A", dark: "#7D7F88")
+    #endif
 
     public static let mint = Color(light: "#149A78", dark: "#69DDB8")
     public static let mintDeep = Color(light: "#0D765C", dark: "#13A982")
     public static let mintGlow = Color(light: "#38C99E", dark: "#54E6BD")
 
+    #if os(iOS)
+    public static let cardRadius: CGFloat = 24
+    #else
     public static let cardRadius: CGFloat = 22
+    #endif
     public static let compactRadius: CGFloat = 16
     public static let pillRadius: CGFloat = 999
     public static let pagePadding: CGFloat = 16
@@ -62,14 +87,10 @@ public struct NoopPanelSurface: View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         #if os(iOS)
         // Scrolling stacks contain many panels. Layered translucent gradients and blurred shadows
-        // multiply their compositing work, so iOS uses one theme-aware fill and a thin tinted rim.
-        // This changes decorative depth only; card geometry and the design-system colors stay the same.
+        // multiply their compositing work, so iOS uses one theme-aware fill. Like Apple's grouped
+        // cards it carries no outline or tint rim: the fill against the canvas is the whole edge.
         shape
             .fill(NoopVisualStyle.surface)
-            .overlay(shape.strokeBorder(
-                tint?.opacity(0.14) ?? NoopVisualStyle.borderHighlight.opacity(elevated ? 0.9 : 0.65),
-                lineWidth: 0.8
-            ))
             .opacity(surfaceOpacity)
         #else
         shape
