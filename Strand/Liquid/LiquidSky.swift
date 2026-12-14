@@ -124,9 +124,9 @@ struct LiquidSky: View {
         // so there is no hard seam where the sky meets the page — light mode made this glaring.
         let dark = scheme == .dark
         let settle = Color(.sRGB,
-                           red: dark ? 29.0 / 255.0 : 242.0 / 255.0,
-                           green: dark ? 30.0 / 255.0 : 242.0 / 255.0,
-                           blue: dark ? 35.0 / 255.0 : 247.0 / 255.0,
+                           red: dark ? 0.0 : 242.0 / 255.0,
+                           green: dark ? 0.0 : 242.0 / 255.0,
+                           blue: dark ? 0.0 : 247.0 / 255.0,
                            opacity: 1)
         if Self.pausesFrames(hour: hour ?? liveHour(), light: !dark, poseStill: motion.poseStill(reduceMotion)) {
             // One frame, with no timeline behind it: the breath sits at mid-cycle (`now` 0). A timeline built
@@ -230,7 +230,7 @@ struct LiquidSky: View {
 /// `fullBleedBackground` pairing.
 struct LiquidScaffoldSky: View {
     var height: CGFloat = 240
-    @AppStorage(SceneBackgroundPrefs.enabledKey) private var showDayCycleBackground = true
+    @AppStorage(SceneBackgroundPrefs.enabledKey) private var showDayCycleBackground = SceneBackgroundPrefs.defaultEnabled
     @AppStorage(SkyBehindCardsPrefs.enabledKey) private var skyBehindCards = true
     // The custom-background store (#custom-background). A custom image OVERRIDES the sky and always fills
     // the viewport, so every scaffold that passes `liquidScaffoldSky()` reads the SAME cached image and
@@ -269,9 +269,9 @@ struct LiquidSkyStatic: View {
         let h = hour ?? liveHour()
         let dark = scheme == .dark
         let settle = Color(.sRGB,
-                           red: dark ? 29.0 / 255.0 : 242.0 / 255.0,
-                           green: dark ? 30.0 / 255.0 : 242.0 / 255.0,
-                           blue: dark ? 35.0 / 255.0 : 247.0 / 255.0,
+                           red: dark ? 0.0 : 242.0 / 255.0,
+                           green: dark ? 0.0 : 242.0 / 255.0,
+                           blue: dark ? 0.0 : 247.0 / 255.0,
                            opacity: 1)
         Canvas { ctx, size in
             let S = liquidSkyAt(h, light: !dark)

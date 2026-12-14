@@ -15,7 +15,7 @@ public extension View {
     /// wash + border bias; nil uses the flat raised surface with no wash.
     func frostedCardSurface(
         tint: Color? = nil,
-        cornerRadius: CGFloat = 22,
+        cornerRadius: CGFloat = NoopVisualStyle.cardRadius,
         washStrength: Double = 1.0
     ) -> some View {
         background(FrostedCardSurface(tint: tint, cornerRadius: cornerRadius, washStrength: washStrength))
@@ -33,7 +33,7 @@ public struct FrostedCardSurface: View {
     // solid (default). Reading it here makes every card update live when the Settings slider moves.
     @AppStorage(CardAppearancePrefs.opacityKey) private var cardOpacityPercent = CardAppearancePrefs.defaultPercent
 
-    public init(tint: Color? = nil, cornerRadius: CGFloat = 22, washStrength: Double = 1.0) {
+    public init(tint: Color? = nil, cornerRadius: CGFloat = NoopVisualStyle.cardRadius, washStrength: Double = 1.0) {
         self.tint = tint
         self.cornerRadius = cornerRadius
         self.washStrength = washStrength
@@ -66,7 +66,7 @@ public struct StrandCard<Content: View>: View {
 
     public init(
         padding: CGFloat = 16,
-        cornerRadius: CGFloat = 22,
+        cornerRadius: CGFloat = NoopVisualStyle.cardRadius,
         tint: Color? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
@@ -94,7 +94,7 @@ public struct StrandCardHover: ViewModifier {
     @State private var hovering = false
     @Environment(\.colorScheme) private var scheme
 
-    public init(cornerRadius: CGFloat = 22) {
+    public init(cornerRadius: CGFloat = NoopVisualStyle.cardRadius) {
         self.cornerRadius = cornerRadius
     }
 
@@ -103,7 +103,7 @@ public struct StrandCardHover: ViewModifier {
             // Hover emphasis: brighten the hairline edge (the frosted surface owns the
             // resting border) and add the mandated lift (shadow + translateY(-1px)).
             .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                RoundedRectangle(cornerRadius: min(cornerRadius, NoopVisualStyle.cardRadius), style: .continuous)
                     .strokeBorder(StrandPalette.hairlineStrong, lineWidth: 1)
                     .opacity(hovering ? 1 : 0)
             )
@@ -127,7 +127,7 @@ public struct StrandCardHover: ViewModifier {
 
 public extension View {
     /// Apply the Strand card hover lift (shadow + -1px translate + border emphasis).
-    func strandCardHover(cornerRadius: CGFloat = 22) -> some View {
+    func strandCardHover(cornerRadius: CGFloat = NoopVisualStyle.cardRadius) -> some View {
         modifier(StrandCardHover(cornerRadius: cornerRadius))
     }
 }
@@ -160,7 +160,7 @@ public struct StrandPressableButtonStyle: ButtonStyle {
             .scaleEffect(reduceMotion ? 1 : (pressed ? scale : 1))
             .opacity(reduceMotion && pressed ? 0.82 : 1)
             .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                RoundedRectangle(cornerRadius: min(cornerRadius, NoopVisualStyle.cardRadius), style: .continuous)
                     .strokeBorder(StrandPalette.hairlineStrong, lineWidth: 1)
                     .opacity(pressed ? 1 : 0)
             )
@@ -188,7 +188,7 @@ public struct StrandPressableModifier: ViewModifier {
             .scaleEffect(reduceMotion ? 1 : (pressed ? scale : 1))
             .opacity(reduceMotion && pressed ? 0.82 : 1)
             .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                RoundedRectangle(cornerRadius: min(cornerRadius, NoopVisualStyle.cardRadius), style: .continuous)
                     .strokeBorder(StrandPalette.hairlineStrong, lineWidth: 1)
                     .opacity(pressed ? 1 : 0)
             )
